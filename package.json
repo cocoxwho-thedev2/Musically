@@ -1,0 +1,11 @@
+{
+  "name": "musically",
+  "version": "1.1.7-CxW6",
+  "private": true,
+  "description": "Musically 1.1.7-CxW6 by CxW Production - runtime pendukung spotify.js (proxy fallback Node di desktop; jalur utama kini klien Spotify native Rust)",
+  "dependencies": {
+    "axios": "^1.7.0",
+    "https-proxy-agent": "^7.0.0",
+    "socks-proxy-agent": "^8.0.0"
+  }
+}

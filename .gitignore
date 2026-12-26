@@ -1,0 +1,27 @@
+# Build artifacts & caches (dibangun ulang oleh CI / cargo)
+target/
+native/target/
+dist/
+*.exe
+*.pdb
+*.d
+
+# Node
+node_modules/
+native/node_modules/
+
+# Data pengguna lokal (akun, sesi, cache stream) — JANGAN pernah ter-commit
+database/
+
+# Android intermediates
+native/gen/android/app/build/
+native/gen/android/.gradle/
+native/gen/android/.kotlin/
+native/gen/android/build/
+
+# Lokal / rahasia
+.env
+*.tmp
+scripts/_*.ps1
+scripts/_*.cjs
+*.local

@@ -1,0 +1,12 @@
+{
+  "name": "musically-native",
+  "version": "1.1.7-CxW6",
+  "private": true,
+  "description": "Musically native shell (Tauri v2) — Windows & Android, CxW Production",
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

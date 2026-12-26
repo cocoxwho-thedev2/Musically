@@ -1,0 +1,15 @@
+# Contoh named tunnel Cloudflare (gratis, butuh akun Cloudflare + domain yang diarahkan ke sana).
+# Langkah ringkas:
+#   1) cloudflared tunnel login
+#   2) cloudflared tunnel create musically
+#   3) salin file ini ke ~/.cloudflared/config.yml, isi tunnel + credentials-file + hostname
+#   4) cloudflared tunnel route dns musically musically.domainkamu.com
+#   5) jalankan: scripts\tunnel.ps1 -Tunnel musically   (atau: cloudflared tunnel run musically)
+
+tunnel: <UUID-TUNNEL-DARI-LANGKAH-2>
+credentials-file: <PATH/cf>.json
+
+ingress:
+  - hostname: musically.domainkamu.com
+    service: http://127.0.0.1:8080
+  - service: http_status:404

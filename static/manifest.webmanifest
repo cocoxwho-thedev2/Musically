@@ -1,0 +1,19 @@
+{
+  "name": "Musically",
+  "short_name": "Musically",
+  "description": "Musically 1.1.7-CxW6 — pemutar musik buatan CxW Production. Dengarkan musik penuh, lirik karaoke, playlist pribadi, dan Listen Together bersama teman.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "id",
+  "icons": [
+    { "src": "/icons/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/pwa-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "categories": ["music", "entertainment"]
+}

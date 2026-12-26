@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Musically 1.1.7-CxW6 — pemutar musik full-stack native (Rust) buatan CxW Production untuk Windows, Android, Linux, dan Web. Liquid Glass, lirik karaoke, Listen Together.">
+<title>Musically 1.1.7-CxW6 — CxW Production</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--muted:#a7a7a7;--stroke:rgba(255,255,255,.22)}
+  body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#000;color:#fff;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
+    radial-gradient(900px 620px at 10% -5%,rgba(255,255,255,.16),transparent 60%),
+    radial-gradient(900px 700px at 95% 108%,rgba(255,255,255,.10),transparent 62%),
+    linear-gradient(180deg,#0a0a0b,#000 55%);animation:drift 24s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(30px,-20px) scale(1.06)}}
+  .glass{background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 40%,rgba(255,255,255,.02) 65%,rgba(255,255,255,.09)),linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+    backdrop-filter:blur(20px) saturate(1.7) brightness(1.12);-webkit-backdrop-filter:blur(20px) saturate(1.7) brightness(1.12);
+    border:1px solid var(--stroke);border-radius:28px;
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.16),0 24px 60px rgba(0,0,0,.5)}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 70px}
+  header{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#fff,#9a9a9a);display:grid;place-items:center;flex-shrink:0}
+  .logo svg{width:30px;height:30px}
+  .brand{font-size:19px;font-weight:800}
+  .brand small{display:block;font-size:12px;color:var(--muted);font-weight:600}
+  .ver{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--muted);border:1px solid var(--stroke);border-radius:999px;padding:7px 14px}
+  .hero{text-align:center;padding:64px 18px 44px}
+  .hero h1{font-size:clamp(38px,7vw,68px);font-weight:900;letter-spacing:-.02em;line-height:1.06;
+    background:linear-gradient(180deg,#fff,#8f8f8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:clamp(15px,2.4vw,19px);max-width:640px;margin:18px auto 0;line-height:1.6}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 26px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .btn:hover{transform:scale(1.05)}
+  .btn:active{transform:scale(.96)}
+  .btn.primary{background:linear-gradient(180deg,#fff,#d6d6d6);color:#000;box-shadow:inset 0 1px 0 #fff,0 12px 28px rgba(0,0,0,.45)}
+  .btn.ghost{color:#fff;border:1px solid var(--stroke);background:rgba(255,255,255,.07)}
+  h2{font-size:26px;font-weight:800;margin:52px 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{padding:22px}
+  .card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14px;line-height:1.6}
+  .dl{display:flex;flex-direction:column;gap:10px}
+  .dl a{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;text-decoration:none;
+    border:1px solid var(--stroke);border-radius:18px;padding:13px 16px;background:rgba(255,255,255,.05);font-size:14px;font-weight:700;
+    transition:background .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+  .dl a:hover{background:rgba(255,255,255,.12);transform:translateY(-1px)}
+  .dl a span{color:var(--muted);font-size:12px;font-weight:600}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  footer{margin-top:60px;text-align:center;color:#6a6a6a;font-size:13px;line-height:1.7}
+  footer a{color:#bdbdbd}
+  @media(max-width:560px){.hero{padding:44px 6px 32px}.ver{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo"><svg viewBox="0 0 100 100" fill="none"><rect x="24" y="38" width="11" height="24" rx="5.5" fill="#000"/><rect x="44.5" y="24" width="11" height="52" rx="5.5" fill="#000"/><rect x="65" y="40" width="11" height="20" rx="5.5" fill="#000"/></svg></div>
+    <div class="brand">Musically<small>CxW Production</small></div>
+    <span class="ver">v1.1.7-CxW6</span>
+  </header>
+
+  <section class="hero">
+    <h1>Musikmu,<br>dalam kaca cair.</h1>
+    <p>Musically adalah pemutar musik full-stack native (Rust) — tanpa terminal, satu aplikasi utuh. Dengarkan musik penuh, lirik karaoke berjalan sinkron, playlist pribadi, dan Listen Together bersama teman lewat kode room.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/cocoxwho-thedev2/Musically/releases/latest">Unduh versi terbaru</a>
+      <a class="btn ghost" href="https://github.com/cocoxwho-thedev2/Musically">Buka di GitHub</a>
+    </div>
+  </section>
+
+  <h2>Unduh</h2>
+  <div class="grid">
+    <div class="card glass">
+      <h3>Windows</h3>
+      <p style="margin-bottom:14px">Setup installer atau portable (tanpa install, tanpa terminal).</p>
+      <div class="dl">
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Windows-x64-Setup.exe">Windows x64 — Setup <span>.exe</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Windows-x64-Portable.zip">Windows x64 — Portable <span>.zip</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Windows-arm64-Setup.exe">Windows ARM64 — Setup <span>.exe</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Windows-arm64-Portable.zip">Windows ARM64 — Portable <span>.zip</span></a>
+      </div>
+    </div>
+    <div class="card glass">
+      <h3>Android</h3>
+      <p style="margin-bottom:14px">APK signed, siap install. Universal berisi semua ABI.</p>
+      <div class="dl">
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Android-arm64-v8a.apk">ARM64-v8a <span>kebanyakan HP</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Android-armeabi-v7a.apk">ARM 32-bit <span>armeabi-v7a</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Android-x86.apk">x86 32-bit <span>emulator</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Android-x86_64.apk">x86_64 <span>emulator 64-bit</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Android-universal.apk">Universal <span>semua ABI</span></a>
+      </div>
+    </div>
+    <div class="card glass">
+      <h3>Linux &amp; Web</h3>
+      <p style="margin-bottom:14px">Paket Debian untuk Ubuntu/Debian, atau jalankan server web-nya sendiri.</p>
+      <div class="dl">
+        <a href="https://github.com/cocoxwho-thedev2/Musically/releases/latest/download/Musically-1.1.7-CxW6-Linux-x86_64.deb">Linux — .deb amd64 <span>Ubuntu/Debian</span></a>
+        <a href="https://github.com/cocoxwho-thedev2/Musically/blob/main/README.md">Panduan web (PWA) <span>README</span></a>
+      </div>
+    </div>
+  </div>
+
+  <h2>Fitur</h2>
+  <div class="feat">
+    <div class="card glass"><h3>Liquid Glass</h3><p>Refraksi tepi, specular mengikuti pointer, dan sudut tumpul di semua permukaan — seperti kaca cair iOS.</p></div>
+    <div class="card glass"><h3>Layar penuh 2 mode</h3><p>Mode biasa, atau lirik karaoke berjalan di kanan dengan logo &amp; kontrol di kiri. Mode terakhir diingat.</p></div>
+    <div class="card glass"><h3>Listen Together</h3><p>Kode room 6 karakter. Host mengatur lagu untuk semua; tamu terkunci. Mode Server Bersama menyatukan semua perangkat.</p></div>
+    <div class="card glass"><h3>Geser-tahan</h3><p>Tahan lalu geser di rail kiri (atau nav bawah ponsel) untuk berpindah halaman dengan cepat.</p></div>
+    <div class="card glass"><h3>Notifikasi cerdas</h3><p>Info lagu yang sedang diputar di panel notifikasi + kontrol media OS (MediaSession).</p></div>
+    <div class="card glass"><h3>Full-stack native</h3><p>Backend Rust + klien Spotify native, berjalan in-process — tanpa Node, tanpa terminal, di semua platform.</p></div>
+  </div>
+
+  <footer>
+    Musically 1.1.7-CxW6 &middot; Build CxW6 &middot; Buatan <b>CxW Production</b><br>
+    <a href="https://github.com/cocoxwho-thedev2/Musically">github.com/cocoxwho-thedev2/Musically</a>
+    &middot; Mesin musik: spotify.js oleh IzzXd (header kreator dipertahankan)
+  </footer>
+</div>
+</body>
+</html>

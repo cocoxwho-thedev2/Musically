@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Musically 1.1.7-CxW6 — pemutar musik buatan CxW Production untuk web, Windows, dan Android. Musik penuh, lirik karaoke, playlist pribadi, dan Listen Together.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<title>Musically — Musik untuk semua orang</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23a3a3a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='26' fill='url(%23g)'/%3E%3Crect x='26' y='40' width='10' height='22' rx='5' fill='%23000'/%3E%3Crect x='45' y='27' width='10' height='46' rx='5' fill='%23000'/%3E%3Crect x='64' y='42' width='10' height='17' rx='5' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1.1.7-CxW6">
+</head>
+<body>
+
+<!-- ===================== LAMAN MASUK / DAFTAR ===================== -->
+<section id="authView" hidden>
+  <div class="auth-bg-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="auth-card liquid">
+    <div class="auth-logo" id="authLogo"></div>
+    <h1 id="authTitle">Daftar untuk mulai mendengarkan musik</h1>
+    <p class="auth-sub" id="authSub">Musically 1.1.7-CxW6 &middot; CxW Production</p>
+    <form id="authForm" autocomplete="off">
+      <label class="auth-label" for="authEmail">Email</label>
+      <input class="auth-input" id="authEmail" type="email" placeholder="nama@email.com" required>
+      <label class="auth-label" for="authPassword" id="authPassLabel">Kata sandi</label>
+      <div class="auth-pass-wrap">
+        <input class="auth-input" id="authPassword" type="password" placeholder="Buat kata sandi" required>
+        <button type="button" class="auth-pass-toggle" id="passToggle" title="Tampilkan sandi"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-eye"/></svg></button>
+      </div>
+      <div id="confirmWrap">
+        <label class="auth-label" for="authConfirm">Konfirmasi kata sandi</label>
+        <input class="auth-input" id="authConfirm" type="password" placeholder="Ulangi kata sandi">
+      </div>
+      <p class="auth-error" id="authError" hidden></p>
+      <button class="auth-submit" id="authSubmit" type="submit">Buat akun</button>
+    </form>
+    <p class="auth-switch"><span id="authSwitchText">Sudah punya akun?</span>
+      <button type="button" id="authSwitchBtn" class="auth-link">Masuk di sini</button>
+    </p>
+    <p class="auth-fine">Dengan melanjutkan, kamu menyetujui Syarat dan Ketentuan Musically. Data akun tersimpan di server lokal (database/user/).</p>
+  </div>
+  <footer class="auth-foot">Musically versi 1.1.7-CxW6 &middot; Build CxW6 &middot; Buatan CxW Production</footer>
+</section>
+
+<!-- ===================== APLIKASI ===================== -->
+<div id="appView" hidden>
+  <!-- TOP BAR: tombol window custom (native) berada di ujung kanan baris ini, ala Spotify desktop -->
+  <header id="topbar" class="liquid">
+    <div class="top-left">
+      <button class="logo-btn" id="logoBtn" title="Musically — Beranda"></button>
+      <button class="home-btn" id="homeBtn" title="Beranda">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-home"/></svg>
+      </button>
+      <button class="home-btn" id="libOpenBtn" title="Koleksi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-library"/></svg>
+      </button>
+      <button class="icon-btn search-toggle-btn" id="searchToggleBtn" title="Cari" hidden>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-search"/></svg>
+      </button>
+    </div>
+    <form id="searchForm" class="search-pill" autocomplete="off">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#a7a7a7"><use href="/icons.svg#i-search"/></svg>
+      <input id="searchInput" type="text" placeholder="Mau mendengarkan apa?" aria-label="Cari">
+      <button type="button" id="searchClear" class="icon-btn small" title="Hapus" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-x"/></svg>
+      </button>
+      <span class="search-divider"></span>
+      <button type="button" id="browseBtn" class="icon-btn" title="Jelajahi">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-browse"/></svg>
+      </button>
+    </form>
+    <div class="tb-drag" data-tauri-drag-region title="Seret untuk memindahkan jendela"></div>
+    <div class="top-right">
+      <span class="version-chip" id="versionChip" title="Tentang Musically">v1.1.7-CxW6</span>
+      <button class="icon-btn" id="roomBtn" title="Listen Together — dengarkan musik bersama">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-users"/></svg>
+      </button>
+      <div class="avatar-wrap">
+        <button class="icon-btn bell-btn" id="bellBtn" title="Notifikasi">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-bell"/></svg>
+          <span class="bell-dot" id="bellDot" hidden></span>
+        </button>
+        <div class="user-menu notif-menu" id="notifMenu" hidden>
+          <div class="notif-head">Notifikasi</div>
+          <div id="notifNow"></div>
+          <p class="notif-empty" id="notifEmpty">Tidak ada notifikasi baru.<br>Rilisan dan aktivitas koleksimu akan muncul di sini.</p>
+        </div>
+      </div>
+      <div class="avatar-wrap">
+        <button class="avatar" id="avatarBtn" title="Akun"><span id="avatarInitial">M</span></button>
+        <div class="user-menu" id="userMenu" hidden>
+          <div class="user-menu-head">
+            <div class="avatar lg"><span id="menuInitial">M</span></div>
+            <div><div class="user-menu-name" id="menuName">Pengguna</div><div class="user-menu-email" id="menuEmail">—</div></div>
+          </div>
+          <button class="user-menu-item" id="menuProfile">Profil</button>
+          <button class="user-menu-item" id="menuSettings">Pengaturan</button>
+          <button class="user-menu-item" id="menuShortcuts">Pintasan keyboard</button>
+          <button class="user-menu-item" id="menuAbout">Tentang Musically</button>
+          <button class="user-menu-item" id="menuLiked">Lagu yang disukai</button>
+          <button class="user-menu-item danger" id="menuLogout">Keluar</button>
+        </div>
+      </div>
+    </div>
+    <div class="win-btns" id="winBtns" hidden>
+      <button class="win-btn" id="winMin" title="Minimalkan" aria-label="Minimalkan">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="win-btn" id="winMax" title="Maksimalkan / Pulihkan" aria-label="Maksimalkan">
+        <svg id="winMaxIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        <svg id="winRestoreIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" hidden><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 16V6a1 1 0 0 1 1-1h10"/></svg>
+      </button>
+      <button class="win-btn win-close" id="winClose" title="Tutup" aria-label="Tutup">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- TENGAH: rail geser-tahan + sidebar + main + panel kanan -->
+  <div id="middle">
+    <!-- RAIL KIRI: tahan lalu geser ke atas/bawah untuk berpindah (tetap dipertahankan) -->
+    <nav id="sideRail" class="liquid">
+      <button class="mnav-btn rail-btn active" data-mnav="home" title="Beranda">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-home"/></svg><span>Beranda</span>
+      </button>
+      <button class="mnav-btn rail-btn" data-mnav="search" title="Cari">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-search"/></svg><span>Cari</span>
+      </button>
+      <button class="mnav-btn rail-btn" data-mnav="browse" title="Jelajahi">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-browse"/></svg><span>Jelajah</span>
+      </button>
+      <button class="mnav-btn rail-btn" data-mnav="library" title="Koleksi">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-library"/></svg><span>Koleksi</span>
+      </button>
+      <button class="mnav-btn rail-btn" data-mnav="now" title="Sedang diputar">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-music"/></svg><span>Musik</span>
+      </button>
+    </nav>
+    <aside id="sidebar" class="liquid">
+      <div class="side-head">
+        <button class="side-title" id="collapseBtn" title="Ciutkan / luaskan Koleksi">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-library"/></svg>
+          <span class="side-title-label">Koleksi</span>
+        </button>
+        <button class="icon-btn side-create" id="createPlaylistBtn" title="Buat playlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-plus"/></svg>
+        </button>
+      </div>
+      <div class="side-chips" id="sideChips">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="playlist">Playlist</button>
+        <button class="chip" data-filter="artist">Artis</button>
+        <button class="chip" data-filter="album">Album</button>
+      </div>
+      <div class="side-tools" id="sideTools">
+        <button class="icon-btn small" id="libSearchBtn" title="Cari di Koleksi">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-search"/></svg>
+        </button>
+        <input id="libSearchInput" type="text" placeholder="Cari di Koleksi" hidden>
+        <span class="side-tools-spacer"></span>
+        <button class="lib-sort-btn" id="libSortBtn" title="Urutkan Koleksi"><span id="libSortLabel">Terbaru</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-chevron-down"/></svg>
+        </button>
+        <button class="icon-btn small" id="libGridBtn" title="Tampilan daftar / grid">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-grid"/></svg>
+        </button>
+      </div>
+      <div class="side-list" id="sideList"></div>
+    </aside>
+    <div id="libBackdrop" hidden></div>
+
+    <main id="main">
+      <div class="nav-arrows">
+        <button class="nav-arrow-btn" id="navBackBtn" title="Kembali" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <button class="nav-arrow-btn" id="navFwdBtn" title="Maju" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div id="mainScroll"></div>
+    </main>
+
+    <aside id="rightPanel" class="liquid" hidden>
+      <div class="rp-head">
+        <span class="rp-title" id="rpTitle">Sedang diputar</span>
+        <button class="icon-btn" id="rpClose" title="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-x"/></svg>
+        </button>
+      </div>
+      <div class="rp-body" id="rpBody">
+        <p class="rp-empty">Pilih lagu untuk melihat info, lirik, dan antrean di sini.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- PLAYER BAR -->
+  <footer id="player" class="liquid">
+    <div class="pl-left" id="plLeft">
+      <img id="plCover" class="pl-cover" alt="" hidden>
+      <div class="pl-cover-empty" id="plCoverEmpty">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#a7a7a7"><use href="/icons.svg#i-music"/></svg>
+      </div>
+      <div class="pl-meta">
+        <div class="pl-title" id="plTitle">Tidak ada lagu diputar</div>
+        <div class="pl-artist" id="plArtist">—</div>
+      </div>
+      <button class="icon-btn pl-like" id="plLikeBtn" title="Sukai lagu ini">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="/icons.svg#i-heart-outline"/></svg>
+      </button>
+      <span id="roomChip" class="room-chip" hidden></span>
+    </div>
+
+    <div class="pl-center">
+      <div class="pl-controls">
+        <button class="icon-btn ctl" id="shuffleBtn" title="Acak">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-shuffle"/></svg>
+        </button>
+        <button class="icon-btn ctl" id="prevBtn" title="Sebelumnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-prev"/></svg>
+        </button>
+        <button class="play-btn" id="playBtn" title="Putar / Jeda">
+          <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="#000"><use href="/icons.svg#i-play"/></svg>
+          <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="#000" hidden><use href="/icons.svg#i-pause"/></svg>
+        </button>
+        <button class="icon-btn ctl" id="nextBtn" title="Berikutnya">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-next"/></svg>
+        </button>
+        <button class="icon-btn ctl" id="repeatBtn" title="Ulangi">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-repeat"/></svg>
+          <span class="repeat-one" id="repeatOne" hidden>1</span>
+        </button>
+      </div>
+      <div class="pl-progress">
+        <span class="time" id="curTime">0:00</span>
+        <input type="range" class="slider" id="seekSlider" min="0" max="1000" value="0">
+        <span class="time" id="durTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="pl-right">
+      <button class="icon-btn ctl" id="lyricsBtn" title="Lirik (L)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-lyrics"/></svg>
+      </button>
+      <button class="icon-btn ctl" id="queueBtn" title="Antrean">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-queue"/></svg>
+      </button>
+      <button class="icon-btn ctl" id="deviceBtn" title="Perangkat — Musically Web Player">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-devices"/></svg>
+      </button>
+      <button class="icon-btn ctl" id="muteBtn" title="Suara">
+        <svg id="volIcon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use id="volUse" href="/icons.svg#i-vol-high"/></svg>
+      </button>
+      <input type="range" class="slider volume" id="volSlider" min="0" max="100" value="80">
+      <button class="icon-btn ctl" id="miniBtn" title="Miniplayer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-miniplayer"/></svg>
+      </button>
+      <button class="icon-btn ctl" id="fsBtn" title="Layar penuh (F)">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-expand"/></svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- NAVIGASI BAWAH KHUSUS PONSEL (Android / iOS) -->
+  <nav id="mobileNav" class="liquid">
+    <button class="mnav-btn active" data-mnav="home" title="Beranda">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-home"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="mnav-btn" data-mnav="search" title="Cari">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-search"/></svg>
+      <span>Cari</span>
+    </button>
+    <button class="mnav-btn" data-mnav="browse" title="Jelajahi">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-browse"/></svg>
+      <span>Jelajahi</span>
+    </button>
+    <button class="mnav-btn" data-mnav="library" title="Koleksi">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-library"/></svg>
+      <span>Koleksi</span>
+    </button>
+    <button class="mnav-btn" data-mnav="now" title="Sedang diputar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-music"/></svg>
+      <span>Musik</span>
+    </button>
+  </nav>
+
+  <div id="miniPlayer" class="liquid" hidden>
+    <img id="miniCover" alt="">
+    <div class="mini-meta"><div class="mini-title2" id="miniTitle">—</div><div class="mini-artist2" id="miniArtist">—</div></div>
+    <button class="icon-btn" id="miniPrev" title="Sebelumnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-prev"/></svg></button>
+    <button class="play-btn mini-play-btn" id="miniPlayBtn" title="Putar / Jeda">
+      <svg id="miniPlayIcon" width="18" height="18" viewBox="0 0 24 24" fill="#000"><use href="/icons.svg#i-play"/></svg>
+      <svg id="miniPauseIcon" width="18" height="18" viewBox="0 0 24 24" fill="#000" hidden><use href="/icons.svg#i-pause"/></svg>
+    </button>
+    <button class="icon-btn" id="miniNext" title="Berikutnya"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-next"/></svg></button>
+    <button class="icon-btn" id="miniClose" title="Tutup miniplayer"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-x"/></svg></button>
+  </div>
+</div>
+
+<!-- ===================== NOW PLAYING PENUH (2 mode) =====================
+     Mode biasa: cover + kontrol di tengah. Mode lirik: kiri logo/cover/kontrol,
+     kanan lirik berjalan sinkron. Tombol lirik di fs-actions beralih mode. -->
+<div id="fsView" hidden>
+  <div class="fs-bg" id="fsBg"></div>
+  <button class="icon-btn fs-close" id="fsClose" title="Tutup (Esc)">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+  </button>
+  <div class="fs-layout">
+    <div class="fs-inner liquid" id="fsInner">
+      <div class="fs-logo" id="fsLogo"></div>
+      <img id="fsCover" class="fs-cover" alt="">
+      <div class="fs-title" id="fsTitle">—</div>
+      <div class="fs-artist" id="fsArtist">—</div>
+      <div class="fs-progress">
+        <span class="time" id="fsCurTime">0:00</span>
+        <input type="range" class="slider" id="fsSeek" min="0" max="1000" value="0">
+        <span class="time" id="fsDurTime">0:00</span>
+      </div>
+      <div class="fs-controls">
+        <button class="icon-btn ctl" id="fsShuffle" title="Acak"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-shuffle"/></svg></button>
+        <button class="icon-btn ctl" id="fsPrev" title="Sebelumnya"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-prev"/></svg></button>
+        <button class="play-btn fs-play" id="fsPlayBtn" title="Putar / Jeda">
+          <svg id="fsPlayIcon" width="28" height="28" viewBox="0 0 24 24" fill="#000"><use href="/icons.svg#i-play"/></svg>
+          <svg id="fsPauseIcon" width="28" height="28" viewBox="0 0 24 24" fill="#000" hidden><use href="/icons.svg#i-pause"/></svg>
+        </button>
+        <button class="icon-btn ctl" id="fsNext" title="Berikutnya"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-next"/></svg></button>
+        <button class="icon-btn ctl" id="fsRepeat" title="Ulangi"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-repeat"/></svg></button>
+      </div>
+      <div class="fs-actions">
+        <button class="icon-btn" id="fsLikeBtn" title="Sukai lagu ini"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><use href="/icons.svg#i-heart-outline"/></svg></button>
+        <button class="icon-btn fs-mode-btn" id="fsLyricsBtn" title="Mode lirik di samping"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-lyrics"/></svg><span>Lirik</span></button>
+        <button class="icon-btn" id="fsQueueBtn" title="Antrean"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><use href="/icons.svg#i-queue"/></svg></button>
+      </div>
+    </div>
+    <div class="fs-lyric-pane liquid" id="fsLyricPane" hidden>
+      <div class="fs-lyrics-head">
+        <span class="fs-lyrics-title">Lirik</span>
+        <span class="fs-lyrics-hint">Ketuk baris untuk melompat</span>
+      </div>
+      <div class="fs-lyrics" id="fsLyrics"><p class="rp-empty">Memuat lirik…</p></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" hidden></div>
+<div id="popupMenu" hidden></div>
+<div id="modalRoot"></div>
+<audio id="audio" preload="none"></audio>
+<!-- Filter refraksi Liquid Glass dibuat JS per elemen (peta bevel rounded-rect persis ukuran elemen) -->
+<svg id="lgFilters" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
+<script src="/app.js?v=1.1.7-CxW6"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+[package]
+name = "musically"
+version = "1.1.7"
+edition = "2021"
+description = "Musically — web, Windows & Android music player by CxW Production"
+
+[package.metadata.musically]
+build = "CxW6"
+maker = "CxW Production"
+
+[[bin]]
+name = "musically"
+path = "src/main.rs"
+
+[lib]
+name = "musically"
+path = "src/lib.rs"
+
+[dependencies]
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tower-http = { version = "0.6", features = ["fs", "cors", "set-header"] }
+sha1 = "0.10"
+hmac = "0.12"
+base64 = "0.22"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "gzip", "multipart", "socks", "cookies"] }
+sha2 = "0.10"
+rand = "0.8"
+hex = "0.4"
+
+[profile.release]
+opt-level = 3
